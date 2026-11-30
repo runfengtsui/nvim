@@ -66,10 +66,6 @@ else
       "visual_lines", trim_spaces, { args = vim.v.count }
     )
   end, { desc = "Send multiple lines to ToggleTerm in visual mode" })
-  -- Explorer
-  vim.keymap.set('n', "<leader>e", ":NvimTreeToggle<CR>", {
-    noremap = true, silent = true, desc = "Toggle the explorer"
-  })
   -- Window
   -- Move to Window
   vim.keymap.set('n', "<leader>h", "<C-W>h", { desc = "Move to left window" })
