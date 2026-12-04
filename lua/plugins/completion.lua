@@ -11,10 +11,12 @@ vim.api.nvim_create_autocmd("PackChanged", {
       vim.system({ "make", "install_jsregexp" }, { cwd = ev.data.path })
     end
     if name == "blink.cmp" and (kind == "install" or kind == "update") then
-      if not ev.data.activate then
+      -- a freshly installed package is not on 'runtimepath' yet
+      if not ev.data.active then
         vim.cmd.packadd("blink.cmp")
       end
-      require("blink.cmp").build():wait(60000)
+      -- a cold Rust build takes minutes, so use a generous timeout
+      require("blink.cmp").build():pwait(600000)
     end
   end
 })
@@ -25,6 +27,9 @@ vim.pack.add({
   -- LuaSnip
   'https://github.com/L3MON4D3/LuaSnip'
 })
+
+-- Build the Rust fuzzy matcher if it is missing (no-op once it exists)
+require("blink.cmp").build():pwait(600000)
 
 -- Lazy load
 vim.api.nvim_create_autocmd({ "InsertEnter", "CmdlineEnter" }, {
