@@ -1,1 +1,3 @@
 *.json
+# Python cache direcotry
+__pycache__/

@@ -1,72 +1,65 @@
 # Neovim 配置
+## 依赖
+### 环境/基础工具
 
-当前 Neovim 版本为 v0.12.2.
+- Neovim >= 0.12: 使用内置 `vim.pack` 管理插件。
+- Rust 工具链 (`cargo`/`rustc`): 构建 blink.cmp 的 Rust 模糊匹配器。
+- `node` + `npm`: 安装和运行 `pyright` 的前提。
+- `fish`（可选）: 优先作为终端 shell，找不到时回退到 `bash`。
 
-## LSP 配置
+### 编辑增强工具
 
-不使用 `Mason.nvim` 插件的情况下, 安装各个语言的 LSP.
+- `tree-sitter-cli`: 编译 treesitter 解析器。
+- `ripgrep`: Telescope.nvim 的 `live_grep` 使用。
+- `yazi`: 文件管理器，由 yazi.nvim 调用。
 
-### lua-language-server
+### LaTeX 相关
 
-`lua-language-server` 需要自行下载二进制可执行文件, 可使用 [脚本](https://github.com/runfengtsui/dotfiles/blob/main/scripts/lua-language-server.py)
-如果 Windows 上使用 `scoop` 包管理器, 可以使用如下命令安装:
-```cmd
-scoop install lua-language-server
-```
+- TeX 发行版（`latexmk` + `xelatex`）: vimtex 的默认编译器与 LaTeX 引擎。
+- `nvr`（neovim-remote）: vimtex 的 SyncTeX 正反向搜索。
+- PDF 阅读器: Windows 使用 `SumatraPDF`, Linux 使用 `zathura`。
 
-### marksman
+## 安装
+### 基础环境
 
-`marksman` 直接下载二进制文件即可:
-```bash
-# https://github.com/artempyanykh/marksman
-chmod +x marksman-linux-x64
-sudo mv marksman-linux-x64 /opt/marksman
-sudo ln -s /otp/marksman /usr/local/bin/marksman
-```
+- Rust: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`（Windows 可先 `scoop install rustup`）。
 
-### Clangd
+### LSP
 
-使用包管理器进行安装, 如
-```bash
-apt install clangd
-```
-
-### Pyright
-
-使用 `npm` 管理器全局安装, `npm` 相关配置参见 [教程](https://github.com/runfengtsui/marknotes/blob/main/Applications/npm.md).
-```bash
-npm install -g pyright
-```
-
-### Julials
-
-`Julia` 的 LSP 需要在指定环境 `~/.julia/environments/nvim-lspconfig` 中使用包
-管理器安装 `LanguageServer.jl`, `SymbolServer.jl` 和 `StaticLint.jl`:
+1. `lua-language-server`:
+    - Linux: `python3 scripts/lua-language-server.py --install`
+    - Windows: `scoop install lua-language-server`
+2. `marksman`:
+    - Linux: `python3 scripts/marksman.py --install`
+    - Windows: `scoop install marksman`
+3. `clangd`:
+    - Ubuntu/Debian: `apt install clangd`
+    - Windows: `scoop install clangd`
+4. `pyright`: `npm install -g pyright`
+5. `julials`: 在指定环境 `~/.julia/environments/nvim-lspconfig` 中使用包管理器安装 `LanguageServer.jl`、`SymbolServer.jl` 和 `StaticLint.jl`:
 ```bash
 julia --project=~/.julia/environments/nvim-lspconfig -e 'using Pkg; \
   Pkg.add("LanguageServer"); Pkg.add("SymbolServer"); Pkg.add("StaticLint")'
 ```
-更新仍需在这个包环境中使用 `Pkg.update()` 命令.
+更新仍需在这个包环境中使用 `Pkg.update()` 命令。
 
-## Tree-sitter CLI
+### 编辑增强工具
 
-The plugin `nvim-treesitter` requires `tree-sitter-cli` tool to install and
-update parsers. It is better to install `tree-sitter-cli` using `cargo`:
-```bash
-cargo install tree-sitter-cli --locked
-```
+1. `tree-sitter-cli`:
+    - Linux: `python3 scripts/tree-sitter.py --install`
+    - Windows: `scoop install tree-sitter`
+2. `ripgrep`:
+    - Ubuntu/Debian: `apt install ripgrep`
+    - Windows: `scoop install ripgrep`
+3. `yazi`: Windows `scoop install yazi`; Linux 参考 [官方安装说明](https://yazi-rs.github.io/docs/installation)。
 
-## Plugins
-### Telescope.nvim
+### LaTeX
 
-The function `live_grep` provided by `Telescope.nvim` plugin can search for a
-string in your current working directory and get results live as you type. It
-requires `ripgrep` and you can install it under the guidance of [Github](https://github.com/BurntSushi/ripgrep.git).
-
-## 其他补充材料
-Here are some materials to learn how to configure Neovim with lua.
-
-* [Neovim 配置实战：从0到1打造自己的IDE](https://juejin.cn/book/7051157342770954277).
+1. TeX 发行版:
+    - Ubuntu/Debian: `apt install texlive-xetex latexmk`
+    - Windows: 安装 MiKTeX 或 TeX Live, 并安装 SumatraPDF。
+2. `nvr`: `python3 -m pip install --user neovim-remote`
+3. `zathura`（Linux PDF 阅读器）: `apt install zathura zathura-pdf-mupdf`
 
 ## TODO
 
