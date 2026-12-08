@@ -42,8 +42,8 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "CmdlineEnter" }, {
         preset = 'none',
         -- Custtom keybindings
         ['<cr>'] = { 'select_and_accept', 'fallback' },
-        ['<C-j>'] = { 'select_next', 'snippet_forward', 'fallback' },
-        ['<C-k>'] = { 'select_prev', 'snippet_backward', 'fallback' },
+        ['<Tab>'] = { 'select_next', 'snippet_forward', 'fallback' },
+        ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
         -- Default scroll documentation keybinding
         ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
         ['<C-f>'] = { 'scroll_documentation_down', 'fallback' }

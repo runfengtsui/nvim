@@ -32,11 +32,9 @@ require("telescope").setup{
         -- Telsescope exit
         ["<esc>"] = actions.close,
         -- next selection
-        ["<C-j>"] = actions.move_selection_next,
-        ["<Tab>"] = false,
+        ["<Tab>"] = actions.move_selection_next,
         -- previous selection
-        ["<C-k>"] = actions.move_selection_previous,
-        ["<S-Tab>"] = false,
+        ["<S-Tab>"] = actions.move_selection_previous,
         -- Go to a file in a new tab
         ["<CR>"] = actions.select_tab,
         ["<C-t>"] = false
